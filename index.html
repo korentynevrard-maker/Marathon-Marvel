@@ -20,37 +20,42 @@ button{cursor:pointer;border:0;background:none}
 h1{display:inline-block;margin:6px 0 14px;background:var(--red);color:#fff;font:900 1.5rem/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.02em;text-transform:uppercase;padding:7px 12px 6px;border-radius:3px;transform:scaleX(.96);transform-origin:left}
 #app>button[data-go]:not(.big){display:block;color:var(--soft);font-weight:700;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;padding:6px 0;margin-bottom:6px}
 #app>b{display:block;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
-.big{position:relative;overflow:hidden;display:block;width:100%;min-height:29vh;margin:0 0 14px;border-radius:14px;color:#fff;text-align:left;padding:22px;font:900 2.3rem/1 "Helvetica Neue",Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.01em;background:#c4202f}
-.big+.big{background:#2346b8}
+.big{position:relative;overflow:hidden;display:block;width:100%;min-height:29vh;margin:0 0 14px;border-radius:16px;color:#fff;text-align:left;padding:22px;font:900 2.3rem/1 "Helvetica Neue",Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.01em;background:linear-gradient(145deg,#a8203a 0%,#7a1228 55%,#470a17 100%);box-shadow:0 8px 24px #7a122833}
+.big+.big{background:linear-gradient(145deg,#27468f 0%,#183069 55%,#0a1736 100%);box-shadow:0 8px 24px #18306933}
 .big small{display:block;margin-top:10px;font:600 .85rem "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.12em;opacity:.85}
 .big::after{content:attr(data-n);position:absolute;right:10px;bottom:-26px;font:900 9.5rem/1 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#fff;opacity:.14;letter-spacing:-.04em;pointer-events:none}
 .big i{position:absolute;left:0;bottom:0;height:6px;background:#fff;opacity:.9}
 .dots{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 20px}
 .dots button{width:14px;height:14px;padding:0;border-radius:4px;background:#2b2b33}
 .dots button.on{background:var(--ok)}
-article{position:relative;display:flex;flex-direction:column;background:var(--card);border:2px solid var(--off);border-radius:14px;overflow:hidden;margin-bottom:16px;scroll-margin-top:20px}
+article{position:relative;display:flex;flex-direction:column;background:var(--card);border:2px solid var(--off);border-radius:14px;overflow:hidden;margin-bottom:10px;scroll-margin-top:20px}
 article.on{border-color:var(--ok)}
 article.on::after{content:"✓ VU";position:absolute;top:10px;right:10px;background:var(--ok);color:#04210f;font:900 .75rem "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.08em;padding:4px 8px;border-radius:5px}
-.banner{background:#000;aspect-ratio:20/9;border-bottom:1px solid var(--off)}
-.banner img{display:block;width:100%;height:100%}
+.banner{position:relative;background:#000;aspect-ratio:20/7;overflow:hidden;border-bottom:1px solid var(--off)}
+.banner img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
 .logo,.logo.img{height:150px;display:grid;place-items:center;background:#000}
 .logo img{height:100%}
 .logo svg{width:64px;height:64px;fill:none;stroke:#fff;stroke-width:1.4}
-article>div:not(.banner){padding:14px 16px 4px}
-.tag{display:inline-block;font:800 .7rem "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;border-radius:4px;padding:4px 9px}
-.tag.f{background:#c4202f}.tag.s{background:#2346b8}.tag.x{background:#a86f00}
-h3{font:900 1.35rem/1.15 "Helvetica Neue",Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:10px 0 4px;color:#fff!important}
-article p{margin:4px 0 0;color:var(--soft);font-size:.95rem}
-footer{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 16px}
+article>div:not(.banner){padding:10px 14px 2px}
+.tag{display:inline-block;font:800 .62rem "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;border-radius:4px;padding:4px 9px}
+.tag.f{background:#8f1830}.tag.s{background:#22408a}.tag.x{background:#a86f00}
+h3{font:900 1.05rem/1.15 "Helvetica Neue",Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:8px 0 2px;color:#fff!important}
+article p{margin:2px 0 0;color:var(--soft);font-size:.85rem}
+footer{display:flex;justify-content:space-between;align-items:center;padding:8px 14px 12px}
 footer span{color:var(--soft);font-size:.85rem;font-weight:700;letter-spacing:.08em}
-footer span b{color:#fff;font:900 1.9rem/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:0;margin-right:2px}
-article footer button{background:#fff;color:#000;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;border-radius:8px;padding:11px 16px}
+footer span b{color:#fff;font:900 1.4rem/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:0;margin-right:2px}
+article footer button{background:#fff;color:#000;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.72rem;border-radius:8px;padding:9px 13px}
 article.on footer button{background:var(--ok);color:#04210f}
 #msg{font-size:.8rem;color:var(--soft);margin:2px 0 8px}
 details.bk{margin:22px 0 40px;border:1px solid var(--off);border-radius:12px;padding:12px 14px;color:var(--soft);font-size:.9rem}
 details.bk summary{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;cursor:pointer}
 details.bk textarea{display:block;width:100%;height:70px;margin:10px 0 8px;background:#0b0b0e;border:1px solid var(--off);border-radius:8px;padding:8px;font:.8rem monospace;color:#fff;resize:none}
 details.bk button{background:#fff;color:#000;font-weight:800;font-size:.8rem;border-radius:8px;padding:9px 14px;margin-right:6px}
+h1[class]{position:sticky;top:calc(8px + env(safe-area-inset-top));z-index:6;display:block;width:max-content;box-shadow:0 4px 14px #000a}
+h1.l-full{background:linear-gradient(145deg,#a8203a,#6a1024)}
+h1.l-lite{background:linear-gradient(145deg,#27468f,#122659)}
+#top{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:12px;background:#fff;color:#000;font:900 1.5rem/1 "Helvetica Neue",Helvetica,Arial,sans-serif;box-shadow:0 2px 10px #0009;display:none;z-index:9}
+#top.show{display:block}
 </style>
 </head>
 <body>
@@ -237,14 +242,15 @@ const app=document.getElementById('app');
 try{seen=new Set(JSON.parse(localStorage.getItem('mcu')||'[]'))}catch(e){}
 const count=ids=>ids.filter(i=>seen.has(D[i][0])).length;
 function home(){app.innerHTML='<h1>Mon marathon Marvel</h1>'+Object.entries(LISTS).map(([k,[n,ids]])=>`<button class="big" data-go="${k}" data-n="${ids.length}">${n}<small>${count(ids)} VUS SUR ${ids.length}</small><i style="width:${Math.round(100*count(ids)/ids.length)}%"></i></button>`).join('')+`<p id="msg">${note}</p>`+backup()}
-function list(){const [n,ids]=LISTS[view],v=count(ids);app.innerHTML=`<button data-go="">‹ Menu</button><h1>${n}</h1><b>${v} vus, ${ids.length-v} restants</b><p id="msg">${note}</p><div class="dots">${ids.map(i=>`<button data-jump="${i}" class="${seen.has(D[i][0])?'on':''}" aria-label="${nm(D[i][0])}"></button>`).join('')}</div>`+ids.map((i,x)=>{const [t,l,c,s]=D[i],on=seen.has(t);const k=kind(t);return`<article id="c${i}" class="${on?'on':''}">${TITLES[t]?`<div class="banner"><img src="${TITLES[t]}" alt="${nm(t)}"></div>`:art(t,l,c)}<div class="${TITLES[t]?(/^(shot|carter)$/.test(TM[t])?'wide keep':'wide'):''}"><span class="tag ${{film:'f',série:'s',spécial:'x'}[k]}">${k}</span><h3 style="color:color-mix(in srgb,${C[c]} 70%,var(--ink))">${nm(t)}</h3><p>${s}</p></div><footer><span><b>${x+1}</b> / ${ids.length}</span><button data-see="${i}" aria-pressed="${on}">${on?'✓ Vu':'Marquer vu'}</button></footer></article>`}).join('')}
+function list(){const [n,ids]=LISTS[view],v=count(ids);app.innerHTML=`<button data-go="">‹ Menu</button><h1 class="l-${view}">${n}</h1><b>${v} vus, ${ids.length-v} restants</b><p id="msg">${note}</p><div class="dots">${ids.map(i=>`<button data-jump="${i}" class="${seen.has(D[i][0])?'on':''}" aria-label="${nm(D[i][0])}"></button>`).join('')}</div>`+ids.map((i,x)=>{const [t,l,c,s]=D[i],on=seen.has(t);const k=kind(t);return`<article id="c${i}" class="${on?'on':''}">${TITLES[t]?`<div class="banner"><img src="${TITLES[t]}" alt="${nm(t)}"></div>`:art(t,l,c)}<div class="${TITLES[t]?(/^(shot|carter)$/.test(TM[t])?'wide keep':'wide'):''}"><span class="tag ${{film:'f',série:'s',spécial:'x'}[k]}">${k}</span><h3 style="color:color-mix(in srgb,${C[c]} 70%,var(--ink))">${nm(t)}</h3><p>${s}</p></div><footer><span><b>${x+1}</b> / ${ids.length}</span><button data-see="${i}" aria-pressed="${on}">${on?'✓ Vu':'Marquer vu'}</button></footer></article>`}).join('')}
 
 const enc=()=>'MCU1-'+D.map((r,i)=>i&&seen.has(r[0])?'1':'0').join('').replace(/(.{4})/g,(m)=>parseInt(m,2).toString(16));
 function dec(c){c=c.trim().replace(/^MCU1-/,'');if(!/^[0-9a-f]+$/i.test(c))return null;const bits=[...c].map(h=>parseInt(h,16).toString(2).padStart(4,'0')).join('');return D.map((r,i)=>i&&bits[i]==='1'?r[0]:null).filter(Boolean)}
 const backup=()=>`<details class="bk"><summary>Sauvegarde / transfert</summary><p>Ton code de progression (à garder ou à coller sur un autre appareil) :</p><textarea readonly onclick="this.select()">${enc()}</textarea><button data-copy>Copier</button><textarea id="inp" placeholder="Colle ici un code pour restaurer"></textarea><button data-imp>Restaurer</button></details>`;
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 const idb=(m,v)=>new Promise(r=>{try{const q=indexedDB.open('mcu',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onerror=()=>r(null);q.onsuccess=()=>{const t=q.result.transaction('k',m==='set'?'readwrite':'readonly'),o=t.objectStore('k');if(m==='set'){o.put(v,'seen');t.oncomplete=()=>r(1)}else{const g=o.get('seen');g.onsuccess=()=>r(g.result);g.onerror=()=>r(null)}}}catch(e){r(null)}});
-const draw=()=>view?list():home();
+const tb=document.createElement('button');tb.id='top';tb.setAttribute('aria-label','Remonter');tb.textContent='↑';tb.onclick=()=>scrollTo({top:0,behavior:'smooth'});document.body.appendChild(tb);const sync=()=>tb.classList.toggle('show',!!view&&scrollY>500);addEventListener('scroll',sync,{passive:true});
+const draw=()=>{view?list():home();sync()};
 async function save(){const a=[...seen];try{localStorage.setItem('mcu',JSON.stringify(a))}catch(e){}idb('set',a);if(ref){try{await ref.set({seen:a})}catch(e){note='Sauvegarde en ligne impossible, réessaie.';draw()}}}
 let queue=Promise.resolve();const early=new Map();
 app.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
