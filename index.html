@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Marathon">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="theme-color" content="#0b0b0e">
+<meta name="theme-color" content="#05060d">
 <meta name="claude:search" content="Suivi personnel d’un marathon Marvel avec une liste intégrale et une liste réduite. On coche chaque film ou série vu et des bulles vertes montrent la progression.">
 <style>
 :root{--bg:#0b0b0e;--card:#15151a;--ink:#fff;--soft:#9d9da8;--off:#2a2a32;--ok:#2fc66b;--red:#e62429;color-scheme:dark}
@@ -56,6 +56,39 @@ h1.l-full{background:linear-gradient(145deg,#a8203a,#6a1024)}
 h1.l-lite{background:linear-gradient(145deg,#27468f,#122659)}
 #top{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:12px;background:#fff;color:#000;font:900 1.5rem/1 "Helvetica Neue",Helvetica,Arial,sans-serif;box-shadow:0 2px 10px #0009;display:none;z-index:9}
 #top.show{display:block}
+/* LIQUID GLASS */
+body{background:#05060d}
+body::before{content:"";position:fixed;inset:-10% -10%;z-index:-1;background:radial-gradient(45% 35% at 15% 12%,#8a1f3a 0%,transparent 70%),radial-gradient(50% 40% at 90% 30%,#1f3f93 0%,transparent 70%),radial-gradient(55% 40% at 20% 85%,#17306e 0%,transparent 70%),radial-gradient(40% 30% at 85% 92%,#6d1730 0%,transparent 70%);filter:saturate(1.2)}
+:root{--glass:rgba(255,255,255,.07);--edge:rgba(255,255,255,.2);--hi:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.06),inset 0 0 18px rgba(255,255,255,.05)}
+article,details.bk{background:var(--glass);border:1px solid var(--edge);border-radius:22px;box-shadow:var(--hi),0 10px 30px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7)}
+article.on{border-color:rgba(47,198,107,.85);box-shadow:var(--hi),0 0 0 1px rgba(47,198,107,.5),0 10px 30px rgba(0,0,0,.45),0 0 26px rgba(47,198,107,.22)}
+.banner{border-bottom:1px solid var(--edge)}
+.big{border-radius:26px;border:1px solid rgba(255,255,255,.28);box-shadow:var(--hi),0 14px 36px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7)}
+.big:first-of-type,.big{background:linear-gradient(145deg,rgba(190,40,70,.78),rgba(90,12,32,.62))}
+.big+.big{background:linear-gradient(145deg,rgba(60,105,210,.74),rgba(14,32,84,.62))}
+.big::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 38%);pointer-events:none}
+.big i{background:rgba(255,255,255,.85);border-radius:0 4px 4px 0}
+.dots button{border-radius:50%;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.dots button.on{background:#2fc66b;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 8px rgba(47,198,107,.6)}
+h1{border-radius:14px;border:1px solid rgba(255,255,255,.3);box-shadow:var(--hi),0 6px 18px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);background:linear-gradient(145deg,rgba(230,36,41,.8),rgba(130,16,32,.7))}
+h1.l-full{background:linear-gradient(145deg,rgba(190,40,70,.85),rgba(90,12,32,.75))}
+h1.l-lite{background:linear-gradient(145deg,rgba(60,105,210,.85),rgba(14,32,84,.75))}
+#app>button[data-go]:not(.big){display:inline-block;background:var(--glass);border:1px solid var(--edge);border-radius:14px;padding:8px 14px;box-shadow:var(--hi);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7)}
+article footer button{background:rgba(255,255,255,.88);color:#000;border-radius:14px;box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(0,0,0,.35)}
+article.on footer button{background:rgba(47,198,107,.92);color:#04210f}
+#top{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:50%;box-shadow:var(--hi),0 6px 18px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7)}
+.tag{border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+article.on::after{border-radius:10px}
+details.bk textarea{background:rgba(0,0,0,.35);border-radius:12px}
+details.bk button{border-radius:12px}
+footer{border-top:0}
+/* PRESS + dots */
+button{transition:transform .12s ease,filter .12s ease,box-shadow .12s ease}
+button:active{transform:scale(.94);filter:brightness(.85)}
+.big:active{transform:scale(.975)}
+article footer button:active{transform:scale(.92) translateY(1px);box-shadow:inset 0 2px 5px rgba(0,0,0,.35)}
+.dots{gap:7px}
+.dots button{width:20px;height:20px}
 </style>
 </head>
 <body>
