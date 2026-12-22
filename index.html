@@ -4,11 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Marathon Marvel</title>
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="Marathon">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="theme-color" content="#05060d">
+<title>Marathon Marvel</title><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Marathon"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#05060d">
 <meta name="claude:search" content="Suivi personnel d’un marathon Marvel avec trois listes (réduite, intégrale et complète). On coche chaque film ou série vu et des bulles vertes montrent la progression.">
 <style>
 :root{--bg:#0b0b0e;--card:#15151a;--ink:#fff;--soft:#9d9da8;--off:#2a2a32;--ok:#2fc66b;--red:#e62429;color-scheme:dark}
@@ -1068,15 +1064,39 @@ const TB=["url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2
 const THF=[["sheen", ""], ["sheen", ""], ["", ""], ["pulse", "rgba(230,50,60,.4)"], ["pulse", "rgba(80,230,150,.32)"], ["", ""], ["pulse", "rgba(140,230,255,.5)"], ["", ""], ["pulse", "rgba(170,110,255,.5)"], ["sway", ""], ["pulse", "rgba(120,255,90,.42)"], ["stretch", ""], ["ghost", ""], ["flame", ""], ["rumble", ""], ["reel", ""], ["pulse", "rgba(110,230,255,.45)"], ["pulse", "rgba(255,255,255,.4)"], ["pulse", "rgba(255,200,90,.42)"], ["pulse", "rgba(210,130,255,.42)"], ["", ""], ["", ""], ["sway", ""], ["sway", ""]];
 const hbg=u=>{if(u.a==null||!TB[u.a])return '';const f=THF[u.a]||['',''];return 'background:'+TB[u.a]+(f[1]?';--gl:'+f[1]:'')+'" data-th="'+f[0]};
 const avH=u=>{if(u.a!=null&&AV[u.a])return `<span class="ci ph"><img src="${AV[u.a]}" alt=""></span>`;const c=u.c||COLS[0];return `<span class="ci" style="--c1:${c[0]};--c2:${c[1]};--dk:${dk(c[0],.5)}"><em>${esc((u.name[0]||'?').toUpperCase())}</em></span>`};
-const saveUsers=()=>{LS('mcu_users',JSON.stringify(users));idb('set',users,'users');if(plist)plist.set({users}).catch(()=>{})};
+const FB='https://marathon-marvel-default-rtdb.europe-west1.firebasedatabase.app';
+const fbj=async(m,p,b)=>{const r=await fetch(FB+'/'+p+'.json',{method:m,headers:{'Content-Type':'application/json'},body:b===undefined?undefined:JSON.stringify(b)});if(!r.ok)throw new Error('fb '+r.status);return m==='GET'?r.json():null};
+const persistUsers=()=>{LS('mcu_users',JSON.stringify(users));idb('set',users,'users')};
+const getDels=()=>{try{return JSON.parse(LS('mcu_del')||'[]')}catch(e){return[]}};
+function migMain(u){const n=Math.random().toString(36).slice(2,8);const old=LS('mcu2');if(old!=null)LS('mcu2_'+n,old);idb('get',null,'seen').then(a=>{if(a)idb('set',a,'seen_'+n)});u.id=n}
+async function pushPending(){for(const u of users){if(u.s)continue;try{if(u.id==='main')migMain(u);await fbj('PUT','profiles/'+u.id,{name:u.name,a:u.a==null?null:u.a,p:u.p});u.s=1}catch(e){break}}persistUsers()}
+let syncing=null,lastSync=0;
+function syncProfiles(force){if(syncing)return syncing;if(!force&&Date.now()-lastSync<8000)return Promise.resolve(false);return syncing=(async()=>{try{
+let dl=getDels();for(const id of dl.slice()){try{await fbj('DELETE','profiles/'+id);await fbj('DELETE','progress/'+id);dl=dl.filter(x=>x!==id);LS('mcu_del',JSON.stringify(dl))}catch(e){}}
+const c=(await fbj('GET','profiles'))||{};lastSync=Date.now();let ch=false;
+for(const id in c){const v=c[id];if(!v||!v.name||dl.includes(id))continue;const l=users.find(u=>u.id===id);
+if(!l){users.push({id,name:v.name,a:v.a==null?undefined:v.a,p:v.p,s:1});ch=true}
+else if(l.s&&(l.name!==v.name||(l.a??null)!==(v.a??null)||l.p!==v.p)){l.name=v.name;l.a=v.a==null?undefined:v.a;l.p=v.p;ch=true}}
+const n=users.length;users=users.filter(u=>c[u.id]||!u.s);if(users.length!==n)ch=true;
+await pushPending();if(ch)persistUsers();return ch}catch(e){return false}finally{syncing=null}})()}
+const refreshPicker=f=>syncProfiles(f).then(ch=>{if(ch&&!cur)draw()});
+const saveUsers=()=>{persistUsers();if(plist)plist.set({users}).catch(()=>{});pushPending().catch(()=>{})};
+refreshPicker(true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!cur)refreshPicker()});
 if(!users.length)idb('get',null,'users').then(a=>{if(Array.isArray(a)&&a.length&&!users.length&&!cur){users=a;LS('mcu_users',JSON.stringify(users));draw()}});
 const cloudReady=(async()=>{for(let n=0;n<240&&!window.claude;n++)await new Promise(r=>setTimeout(r,500));if(!window.claude)return;try{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;cdb=db;cuid=await user.id();const pr=db.doc('data/users/'+cuid+'/profiles/list');const ps=await pr.get();if(ps.exists&&!users.length){users=ps.data().users||[];LS('mcu_users',JSON.stringify(users))}else if(users.length)await pr.set({users});plist=pr;if(!cur)draw()}catch(e){}})();
 async function cloudSync(u,my){await cloudReady;if(my!==ses||!cdb)return;try{const r=cdb.doc(KC(u)),sn=await r.get();if(my!==ses)return;let legacy=false;if(sn.exists){const x=sn.data();S.full.clear();S.lite.clear();S.ext.clear();if(x.full||x.lite||x.ext)apply(x);else{legacy=true;apply(mig(x.seen))}}early.forEach((v,key)=>{const [k,t]=key.split('|');v?S[k].add(t):S[k].delete(t)});ref=r;if(early.size||legacy||(!sn.exists&&(S.full.size||S.lite.size||S.ext.size)))await save();note='☁ Sauvegarde en ligne active';draw()}catch(e){if(my===ses){note='Progression en ligne indisponible.';draw()}}}
+const PURL=u=>'progress/'+u.id;
+async function fbSync(u,my){try{const x=await fbj('GET',PURL(u));if(my!==ses)return;if(x){S.full.clear();S.lite.clear();S.ext.clear();apply(x)}
+early.forEach((v,key)=>{const [k,t]=key.split('|');v?S[k].add(t):S[k].delete(t)});
+ref={set:a=>fbj('PUT',PURL(u),a)};
+if(early.size||(!x&&(S.full.size||S.lite.size||S.ext.size)))await save();else LS(KS(u),JSON.stringify(dump()));
+note='☁ Synchronisé';draw()}catch(e){if(my===ses){note='Hors ligne : progression gardée sur cet appareil.';draw()}}}
 function login(u){const pbr=document.getElementById('pbar');if(pbr)pbr.remove();const pb=document.getElementById('pbg');if(pb){pb.classList.add('out');setTimeout(()=>pb.remove(),700)}document.body.classList.remove('pk');cur=u;ses++;const my=ses;S.lite.clear();S.full.clear();S.ext.clear();early.clear();ref=null;note='';view=null;slide=0;mg=false;
 try{const j=JSON.parse(LS(KS(u))||'null');if(j)apply(j)}catch(e){}
 idb('get',null,KI(u)).then(a=>{if(my!==ses||!a||S.full.size||S.lite.size||S.ext.size)return;apply(Array.isArray(a)?mig(a):a);LS(KS(u),JSON.stringify(dump()));draw()});
-cloudSync(u,my);SC.scrollTo(0,0);draw();enter(true)}
-function picker(){pbg();app.innerHTML=`<div class="wh"><span class="chip">Marathon Marvel</span><h2>Qui regarde ?</h2><p class="sb">${mg?'Touche un profil pour le modifier':users.length?'Choisis ton profil':'Crée ton premier profil pour commencer'}</p><div class="pf">`+users.map((u,i)=>`<button class="av${mg?' mg':''}${pfA?'':' st'}" data-u="${u.id}" style="--i:${i}">${avH(u)}<b>${esc(u.name)}</b>${mg?'<i class="rm">✎</i>':''}</button>`).join('')+`</div></div>`;bar();if(pfA)setTimeout(()=>{pfA=false},1100)}
+fbSync(u,my);SC.scrollTo(0,0);draw();enter(true)}
+function picker(){pbg();refreshPicker();app.innerHTML=`<div class="wh"><span class="chip">Marathon Marvel</span><h2>Qui regarde ?</h2><p class="sb">${mg?'Touche un profil pour le modifier':users.length?'Choisis ton profil':'Crée ton premier profil pour commencer'}</p><div class="pf">`+users.map((u,i)=>`<button class="av${mg?' mg':''}${pfA?'':' st'}" data-u="${u.id}" style="--i:${i}">${avH(u)}<b>${esc(u.name)}</b>${mg?'<i class="rm">✎</i>':''}</button>`).join('')+`</div></div>`;bar();if(pfA)setTimeout(()=>{pfA=false},1100)}
 function bar(){let b=document.getElementById('pbar');if(!b){b=document.createElement('div');b.id='pbar';b.onclick=e=>{const x=e.target.closest('button');if(!x)return;if('add'in x.dataset)newUser();else if('manage'in x.dataset){mg=!mg;draw()}};document.body.appendChild(b)}
 b.innerHTML=(users.length<8?'<button class="pa" data-add><i>+</i>Ajouter</button>':'')+(users.length?`<button class="pm" data-manage>${mg?'Terminé':'Gérer les profils'}</button>`:'')}
 function pad(cfg){const el=document.createElement('div');el.id='pin';
@@ -1096,24 +1116,24 @@ function askLogin(u){const pd=pad({av:avH(u),title:u.name,sub:mg?'Code requis po
 function editUser(u){let ai=u.a!=null?u.a:-1;
 const el=sheet(`<button class="pc2" data-x aria-label="Fermer">✕</button><div class="pav" id="ep">${avH(u)}</div><h3>${esc(u.name)}</h3><p>Choisis ta photo</p>${agH(ai)}<button class="gob" data-ok>Enregistrer</button><button class="fg" data-del>Supprimer ce profil</button>`);
 el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('x'in d)el.close();else if(d.ag!==undefined){ai=+d.ag;el.querySelectorAll('.ag button').forEach((x,i)=>x.classList.toggle('on',i===ai));el.querySelector('#ep').innerHTML=avH({name:u.name,a:ai})}
-else if('ok'in d){if(ai>=0)u.a=ai;try{LS('mcu_users',JSON.stringify(users));idb('set',users,'users');if(plist){const r=plist.set({users});r&&r.catch&&r.catch(()=>{})}}catch(e){}el.close();draw()}
+else if('ok'in d){if(ai>=0){u.a=ai;u.s=0}persistUsers();pushPending().catch(()=>{});el.close();draw()}
 else if('del'in d){el.close();setTimeout(()=>delUser(u),260)}}}
 function delUser(u){const el=sheet(`<div class="pav">${avH(u)}</div><h3>Supprimer « ${esc(u.name)} » ?</h3><p>Sa progression sera effacée définitivement.</p><div class="row2"><button data-n>Annuler</button><button class="gob red" data-y>Supprimer</button></div>`);
 el.onclick=e=>{const b=e.target.closest('button');if(!b)return;if('n'in b.dataset)el.close();else if('y'in b.dataset){
 users=users.filter(x=>x.id!==u.id);if(!users.length)mg=false;el.close();draw();
 try{LS(KS(u),null)}catch(e){}try{idb('set',{},KI(u))}catch(e){}
-try{if(cdb&&cuid){const r=cdb.doc(KC(u)).set({});r&&r.catch&&r.catch(()=>{})}}catch(e){}
+try{const dl=getDels();if(!dl.includes(u.id)){dl.push(u.id);LS('mcu_del',JSON.stringify(dl))}syncProfiles(true)}catch(e){}
 try{LS('mcu_users',JSON.stringify(users))}catch(e){}try{idb('set',users,'users')}catch(e){}
 try{if(plist){const r=plist.set({users});r&&r.catch&&r.catch(()=>{})}}catch(e){}}}}
 const agH=ai=>`<div class="ag">${AV.map((a,i)=>`<button data-ag="${i}" class="${i===ai?'on':''}" aria-label="Photo ${i+1}"><img src="${a}" alt=""></button>`).join('')}</div>`;
 function newUser(){const free=AV.map((_,i)=>i).filter(i=>!users.some(u=>u.a===i));let ai=(free.length?free:AV.map((_,i)=>i))[Math.floor(Math.random()*(free.length||AV.length))];
 const el=sheet(`<button class="pc2" data-x aria-label="Fermer">✕</button><div class="pav" id="pv"><span class="ci ph"><img src="${AV[ai]}" alt=""></span></div><h3>Nouveau profil</h3><p></p><input id="pn" maxlength="12" placeholder="Ton prénom" autocomplete="off" autocapitalize="words" enterkeyhint="done">${agH(ai)}<button class="gob" data-ok>Continuer</button>`);
 const inp=el.querySelector('#pn'),msg=el.querySelector('p');
-const next=()=>{const name=inp.value.trim().replace(/\s+/g,' ');if(!name){msg.textContent='Choisis un prénom';msg.classList.add('err');return}if(users.some(u=>u.name.toLowerCase()===name.toLowerCase())){msg.textContent='Ce prénom existe déjà';msg.classList.add('err');return}
+const next=async()=>{const name=inp.value.trim().replace(/\s+/g,' ');if(!name){msg.textContent='Choisis un prénom';msg.classList.add('err');return}await syncProfiles(true);if(users.some(u=>u.name.toLowerCase()===name.toLowerCase())){msg.textContent='Ce prénom existe déjà';msg.classList.add('err');return}
 el.close();const tmp={name,a:ai};let c1=null;
 setTimeout(()=>pad({av:avH(tmp),title:'Choisis ton code',sub:'4 chiffres, à retenir',done:(c,p)=>{if(!c1){c1=c;p.set({title:'Confirme ton code',sub:'Entre-le encore une fois'});return}
 if(c!==c1){c1=null;p.set({title:'Choisis ton code',sub:'4 chiffres, à retenir'});p.err('Les codes ne correspondent pas');return}
-const u={id:users.some(x=>x.id==='main')?Math.random().toString(36).slice(2,8):'main',name,a:ai,p:hp(c)};users.push(u);saveUsers();p.close();setTimeout(()=>{login(u);toast('Bienvenue '+name+' 👋')},200)}}),220)};
+const u={id:Math.random().toString(36).slice(2,8),name,a:ai,p:hp(c)};users.push(u);saveUsers();p.close();setTimeout(()=>{login(u);toast('Bienvenue '+name+' 👋')},200)}}),220)};
 el.onclick=e=>{const b=e.target.closest('button');if(!b)return;if('x'in b.dataset)el.close();else if('ok'in b.dataset)next();else if(b.dataset.ag!==undefined){ai=+b.dataset.ag;el.querySelectorAll('.ag button').forEach((x,i)=>x.classList.toggle('on',i===ai));el.querySelector('#pv img').src=AV[ai]}};
 inp.onkeydown=e=>{if(e.key==='Enter')next()};setTimeout(()=>inp.focus(),300)}
 async function save(){if(!cur)return;const a=dump();LS(KS(cur),JSON.stringify(a));idb('set',a,KI(cur));if(ref){try{await ref.set(a)}catch(e){note='Sauvegarde en ligne impossible, réessaie.';draw()}}}
