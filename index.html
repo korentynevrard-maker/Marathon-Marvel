@@ -89,6 +89,89 @@ button:active{transform:scale(.94);filter:brightness(.85)}
 article footer button:active{transform:scale(.92) translateY(1px);box-shadow:inset 0 2px 5px rgba(0,0,0,.35)}
 .dots{gap:7px}
 .dots button{width:20px;height:20px}
+/* ANIMATIONS */
+@keyframes rise{from{opacity:0;translate:0 18px;scale:.98}to{opacity:1;translate:0 0;scale:1}}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.035)}100%{transform:scale(1)}}
+@keyframes flash{0%{box-shadow:var(--hi),0 0 0 0 rgba(47,198,107,.7),0 10px 30px rgba(0,0,0,.45)}100%{box-shadow:var(--hi),0 0 0 18px rgba(47,198,107,0),0 10px 30px rgba(0,0,0,.45)}}
+@keyframes badge{0%{opacity:0;transform:scale(.3) rotate(-12deg)}60%{opacity:1;transform:scale(1.2) rotate(3deg)}100%{transform:none}}
+@keyframes dot{0%{transform:scale(.4)}60%{transform:scale(1.7)}100%{transform:scale(1)}}
+@keyframes btn{0%{transform:scale(.85)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+#app.enter>*{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+#app.enter>:nth-child(2){animation-delay:.05s}#app.enter>:nth-child(3){animation-delay:.1s}#app.enter>:nth-child(4){animation-delay:.15s}#app.enter>:nth-child(n+5){animation-delay:.2s}
+#app.enter>:nth-child(n+14){animation:none}
+article.pop{animation:pop .45s cubic-bezier(.3,1.4,.5,1),flash .8s ease-out}
+article.pop::after{animation:badge .55s cubic-bezier(.3,1.4,.5,1) both}
+article.pop footer button{animation:btn .45s cubic-bezier(.3,1.4,.5,1)}
+.dots button.pop{animation:dot .55s cubic-bezier(.3,1.4,.5,1)}
+@media (prefers-reduced-motion:reduce){#app.enter>*,.pop,.pop *{animation:none!important}}
+/* FACE ID + UNDO */
+@keyframes ring{0%{opacity:1;transform:translate(-50%,-50%) rotate(0)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(900deg)}}
+@keyframes txt{0%,62%{opacity:0;transform:scale(.4)}85%{opacity:1;transform:scale(1.18)}100%{opacity:1;transform:scale(1)}}
+@keyframes bscan{0%{transform:scale(1)}15%{transform:scale(.9) rotateX(0)}50%{transform:scale(1.06) rotateY(24deg)}75%{transform:scale(1.06) rotateY(-14deg)}100%{transform:scale(1)}}
+article.pop footer button{position:relative;animation:bscan .95s cubic-bezier(.3,1.2,.5,1),txtc .95s linear}
+@keyframes txtc{0%,60%{color:transparent}100%{color:#04210f}}
+article.pop footer button::before{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;border-radius:50%;border:3px solid rgba(4,33,15,.9);border-top-color:transparent;animation:ring .62s linear both}
+@keyframes shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-9px)}30%{transform:translateX(8px)}45%{transform:translateX(-6px)}60%{transform:translateX(5px)}75%{transform:translateX(-2px)}}
+@keyframes redglow{0%{border-color:#ff3b4a;box-shadow:var(--hi),0 0 0 0 rgba(255,59,74,.75),0 0 30px rgba(255,59,74,.5)}100%{border-color:var(--edge);box-shadow:var(--hi),0 0 0 20px rgba(255,59,74,0),0 10px 30px rgba(0,0,0,.45)}}
+@keyframes redbtn{0%{background:#ff3b4a;color:#fff}100%{background:rgba(255,255,255,.88);color:#000}}
+@keyframes reddot{0%{background:#ff3b4a;box-shadow:0 0 10px #ff3b4a;transform:scale(1.7)}100%{transform:scale(1)}}
+article.unpop{animation:shake .5s ease-out,redglow .9s ease-out}
+article.unpop footer button{animation:redbtn .9s ease-out}
+.dots button.unpop{animation:reddot .7s ease-out}
+@media (prefers-reduced-motion:reduce){.unpop,.unpop *{animation:none!important}}
+/* 3D MENU + FLIP + INTRO */
+button.big{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible;margin:74px 0 0;min-height:190px;padding:0;
+transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .25s ease-out;will-change:transform;touch-action:pan-y}
+button.big::before,button.big::after{content:none}
+button.big:active{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(.97);filter:none}
+.big .bg{position:absolute;inset:0;border-radius:26px;overflow:hidden;background:linear-gradient(145deg,rgba(190,40,70,.8),rgba(90,12,32,.66));border:1px solid rgba(255,255,255,.28);box-shadow:var(--hi),0 16px 40px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7)}
+button.big+button.big .bg{background:linear-gradient(145deg,rgba(60,105,210,.78),rgba(14,32,84,.66))}
+.big .bg::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,0) 38%)}
+.big .bg::after{content:attr(data-n);position:absolute;right:10px;bottom:-26px;font:900 9rem/1 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#fff;opacity:.12;letter-spacing:-.04em}
+.big .bg i{position:absolute;left:0;bottom:0;height:6px;background:rgba(255,255,255,.9);border-radius:0 4px 4px 0}
+.big .t3d{position:absolute;left:20px;top:-54px;display:block;text-align:left;transform:translateZ(80px);animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -5px}}
+.big .t3d b{display:block;font:900 7.6rem/.9 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.04em;color:#fff;text-shadow:1px 1px 0 rgb(150, 32, 58),2px 2px 0 rgb(142, 30, 55),3px 3px 0 rgb(134, 28, 52),4px 4px 0 rgb(126, 26, 49),5px 5px 0 rgb(117, 24, 46),6px 6px 0 rgb(109, 22, 43),7px 7px 0 rgb(101, 20, 40),8px 8px 0 rgb(93, 18, 36),9px 9px 0 rgb(85, 16, 33),10px 10px 0 rgb(77, 14, 30),11px 11px 0 rgb(68, 12, 27),12px 12px 0 rgb(60, 10, 24),13px 13px 0 rgb(52, 8, 21),14px 14px 0 rgb(44, 6, 18),20px 28px 34px rgba(0,0,0,.6)}
+button.big+button.big .t3d b{text-shadow:1px 1px 0 rgb(70, 110, 200),2px 2px 0 rgb(65, 103, 189),3px 3px 0 rgb(60, 96, 177),4px 4px 0 rgb(56, 89, 166),5px 5px 0 rgb(51, 82, 154),6px 6px 0 rgb(46, 75, 143),7px 7px 0 rgb(41, 68, 132),8px 8px 0 rgb(37, 62, 120),9px 9px 0 rgb(32, 55, 109),10px 10px 0 rgb(27, 48, 98),11px 11px 0 rgb(22, 41, 86),12px 12px 0 rgb(18, 34, 75),13px 13px 0 rgb(13, 27, 63),14px 14px 0 rgb(8, 20, 52),20px 28px 34px rgba(0,0,0,.6)}
+.big .t3d em{display:block;margin:34px 0 0 4px;font:900 2rem/1 "Helvetica Neue",Helvetica,Arial,sans-serif;font-style:normal;letter-spacing:.02em;text-transform:uppercase;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.45)}
+.big small{position:absolute;left:24px;bottom:18px;margin:0;transform:translateZ(40px);font:700 .8rem "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.14em;color:#fff;opacity:.85}
+/* bouton vu 3D */
+article footer button{box-shadow:0 4px 0 #b4b4bd,0 8px 14px rgba(0,0,0,.4)!important;transition:transform .08s,box-shadow .08s;transform-style:preserve-3d}
+article.on footer button{box-shadow:0 4px 0 #1a8a48,0 8px 14px rgba(0,0,0,.4)!important}
+article footer button:active{transform:translateY(4px) scale(.98);box-shadow:0 0 0 #b4b4bd,0 2px 4px rgba(0,0,0,.4)!important}
+@keyframes flip3d{0%{transform:perspective(420px) rotateY(0) scale(1)}35%{transform:perspective(420px) rotateY(200deg) scale(1.3) translateY(-10px)}70%{transform:perspective(420px) rotateY(380deg) scale(1.12) translateY(-4px)}100%{transform:perspective(420px) rotateY(360deg) scale(1)}}
+article.pop footer button{animation:flip3d .9s cubic-bezier(.3,1.1,.4,1)}
+article.pop footer button::before{display:none}
+/* intro Marvel */
+#intro{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;overflow:hidden;perspective:900px;cursor:pointer}
+#intro .fl{position:absolute;width:92%;max-width:600px;aspect-ratio:20/9;object-fit:contain;opacity:0;transform:rotateY(-16deg) rotateX(4deg) scale(1.04);filter:brightness(1.15)}
+#intro .fl.on{opacity:1}
+#intro .mk{position:relative;opacity:0;background:#9b1b33;color:#fff;font:900 clamp(2rem,11vw,3.8rem)/1 "Helvetica Neue",Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.01em;padding:.18em .4em .12em;border-radius:4px;text-align:center;box-shadow:0 0 0 2px #fff,0 0 60px rgba(190,40,70,.85)}
+#intro.i-lite .mk{background:#1f3f93;box-shadow:0 0 0 2px #fff,0 0 60px rgba(60,105,210,.85)}
+#intro .mk.slam{animation:slam .45s cubic-bezier(.15,1.3,.3,1) both}
+@keyframes slam{from{opacity:0;transform:scale(3) rotateX(40deg)}to{opacity:1;transform:none}}
+#intro .fx{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#intro.hit .fx{animation:flashfx .5s ease-out}
+@keyframes flashfx{0%{opacity:.95}100%{opacity:0}}
+#intro.out{animation:through .55s cubic-bezier(.6,0,.9,.5) both}
+@keyframes through{0%{transform:scale(1);opacity:1}100%{transform:scale(7);opacity:0}}
+@media (prefers-reduced-motion:reduce){#intro{display:none}}
+/* BOUTON VU EN CERCLE */
+article footer button{min-width:48px;height:42px}
+article.on footer button{width:48px;height:48px;min-width:0;padding:0;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;line-height:1;letter-spacing:0;text-transform:none}
+@keyframes morph{0%{width:116px;height:42px;border-radius:14px}45%{width:48px;height:48px;border-radius:50%}100%{width:48px;height:48px;border-radius:50%}}
+@keyframes flipc{0%{transform:perspective(420px) rotateY(0) scale(1)}40%{transform:perspective(420px) rotateY(220deg) scale(1.35) translateY(-12px)}75%{transform:perspective(420px) rotateY(390deg) scale(1.12) translateY(-4px)}100%{transform:perspective(420px) rotateY(360deg) scale(1)}}
+article.pop footer button{animation:flipc 1s cubic-bezier(.3,1.1,.4,1),morph .9s ease-out,txtc 1s linear}
+@keyframes unmorph{0%{width:48px;height:48px;border-radius:50%;background:#ff3b4a;color:#fff}100%{border-radius:14px}}
+article.unpop footer button{animation:redbtn .9s ease-out,unmorph .5s ease-out}
+/* DECOCHER : cercle rouge, croix, retour rectangle */
+article footer button{overflow:hidden;white-space:nowrap}
+article footer button.undo{transition:background .25s,color .25s;background:#ff3b4a!important;color:#fff!important;box-shadow:0 4px 0 #a3202b,0 8px 14px rgba(0,0,0,.4)!important;animation:undoin .8s cubic-bezier(.3,1.2,.4,1)}
+@keyframes undoin{0%{transform:perspective(420px) rotateY(0) scale(1)}35%{transform:perspective(420px) rotateY(90deg) scale(1.2)}70%{transform:perspective(420px) rotateY(0) scale(1.15)}100%{transform:scale(1)}}
+article footer button.undo.x{font-size:1.5rem;font-weight:900;animation:xpop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes xpop{0%{transform:scale(.4) rotate(-90deg)}100%{transform:none}}
+@keyframes unmorph2{0%{width:48px;height:48px;border-radius:50%;background:#ff3b4a;color:transparent}100%{width:var(--w,112px);height:42px;border-radius:14px}}
+article.unpop footer button{animation:redbtn .7s ease-out,unmorph2 .5s cubic-bezier(.3,1,.4,1)}
 </style>
 </head>
 <body>
@@ -274,8 +357,8 @@ const FR={"Captain America: First Avenger": "Captain America : First Avenger", "
 const app=document.getElementById('app');
 try{seen=new Set(JSON.parse(localStorage.getItem('mcu')||'[]'))}catch(e){}
 const count=ids=>ids.filter(i=>seen.has(D[i][0])).length;
-function home(){app.innerHTML='<h1>Mon marathon Marvel</h1>'+Object.entries(LISTS).map(([k,[n,ids]])=>`<button class="big" data-go="${k}" data-n="${ids.length}">${n}<small>${count(ids)} VUS SUR ${ids.length}</small><i style="width:${Math.round(100*count(ids)/ids.length)}%"></i></button>`).join('')+`<p id="msg">${note}</p>`+backup()}
-function list(){const [n,ids]=LISTS[view],v=count(ids);app.innerHTML=`<button data-go="">‹ Menu</button><h1 class="l-${view}">${n}</h1><b>${v} vus, ${ids.length-v} restants</b><p id="msg">${note}</p><div class="dots">${ids.map(i=>`<button data-jump="${i}" class="${seen.has(D[i][0])?'on':''}" aria-label="${nm(D[i][0])}"></button>`).join('')}</div>`+ids.map((i,x)=>{const [t,l,c,s]=D[i],on=seen.has(t);const k=kind(t);return`<article id="c${i}" class="${on?'on':''}">${TITLES[t]?`<div class="banner"><img src="${TITLES[t]}" alt="${nm(t)}"></div>`:art(t,l,c)}<div class="${TITLES[t]?(/^(shot|carter)$/.test(TM[t])?'wide keep':'wide'):''}"><span class="tag ${{film:'f',série:'s',spécial:'x'}[k]}">${k}</span><h3 style="color:color-mix(in srgb,${C[c]} 70%,var(--ink))">${nm(t)}</h3><p>${s}</p></div><footer><span><b>${x+1}</b> / ${ids.length}</span><button data-see="${i}" aria-pressed="${on}">${on?'✓ Vu':'Marquer vu'}</button></footer></article>`}).join('')}
+function home(){app.innerHTML='<h1>Mon marathon Marvel</h1>'+Object.entries(LISTS).map(([k,[n,ids]])=>`<button class="big" data-go="${k}"><span class="bg" data-n="${ids.length}"><i style="width:${Math.round(100*count(ids)/ids.length)}%"></i></span><span class="t3d"><b>MCU</b><em>${n.replace(/^MCU\s*/,'')}</em></span><small>${count(ids)} VUS SUR ${ids.length}</small></button>`).join('')+`<p id="msg">${note}</p>`+backup()}
+function list(){const [n,ids]=LISTS[view],v=count(ids);app.innerHTML=`<button data-go="">‹ Menu</button><h1 class="l-${view}">${n}</h1><b>${v} vus, ${ids.length-v} restants</b><p id="msg">${note}</p><div class="dots">${ids.map(i=>`<button data-jump="${i}" class="${seen.has(D[i][0])?'on':''}" aria-label="${nm(D[i][0])}"></button>`).join('')}</div>`+ids.map((i,x)=>{const [t,l,c,s]=D[i],on=seen.has(t);const k=kind(t);return`<article id="c${i}" class="${on?'on':''}">${TITLES[t]?`<div class="banner"><img src="${TITLES[t]}" alt="${nm(t)}"></div>`:art(t,l,c)}<div class="${TITLES[t]?(/^(shot|carter)$/.test(TM[t])?'wide keep':'wide'):''}"><span class="tag ${{film:'f',série:'s',spécial:'x'}[k]}">${k}</span><h3 style="color:color-mix(in srgb,${C[c]} 70%,var(--ink))">${nm(t)}</h3><p>${s}</p></div><footer><span><b>${x+1}</b> / ${ids.length}</span><button data-see="${i}" aria-pressed="${on}" aria-label="${on?'Vu — décocher':'Marquer vu'}">${on?'✓':'Marquer vu'}</button></footer></article>`}).join('')}
 
 const enc=()=>'MCU1-'+D.map((r,i)=>i&&seen.has(r[0])?'1':'0').join('').replace(/(.{4})/g,(m)=>parseInt(m,2).toString(16));
 function dec(c){c=c.trim().replace(/^MCU1-/,'');if(!/^[0-9a-f]+$/i.test(c))return null;const bits=[...c].map(h=>parseInt(h,16).toString(2).padStart(4,'0')).join('');return D.map((r,i)=>i&&bits[i]==='1'?r[0]:null).filter(Boolean)}
@@ -284,14 +367,31 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
 const idb=(m,v)=>new Promise(r=>{try{const q=indexedDB.open('mcu',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onerror=()=>r(null);q.onsuccess=()=>{const t=q.result.transaction('k',m==='set'?'readwrite':'readonly'),o=t.objectStore('k');if(m==='set'){o.put(v,'seen');t.oncomplete=()=>r(1)}else{const g=o.get('seen');g.onsuccess=()=>r(g.result);g.onerror=()=>r(null)}}}catch(e){r(null)}});
 const tb=document.createElement('button');tb.id='top';tb.setAttribute('aria-label','Remonter');tb.textContent='↑';tb.onclick=()=>scrollTo({top:0,behavior:'smooth'});document.body.appendChild(tb);const sync=()=>tb.classList.toggle('show',!!view&&scrollY>500);addEventListener('scroll',sync,{passive:true});
 const draw=()=>{view?list():home();sync()};
+function enter(){app.classList.remove('enter');void app.offsetWidth;app.classList.add('enter');setTimeout(()=>app.classList.remove('enter'),1000)}
+let introEl=null;
+function intro(k){if(introEl)introEl.finish();const [n,ids]=LISTS[k];const pool=ids.map(i=>D[i][0]).filter(t=>TITLES[t]).sort(()=>Math.random()-.5).slice(0,12);
+const el=document.createElement('div');el.id='intro';el.className='i-'+k;el.innerHTML=pool.map(t=>`<img class="fl" src="${TITLES[t]}" alt="">`).join('')+`<div class="mk">${n}</div><div class="fx"></div>`;document.body.appendChild(el);
+const fl=[...el.querySelectorAll('.fl')],mk=el.querySelector('.mk');let i=0,T=[],done=false;
+let shown=false;const show=()=>{if(shown)return;shown=true;app.style.opacity='';enter()};const finish=()=>{if(done)return;done=true;T.forEach(clearTimeout);clearInterval(iv);el.remove();introEl=null;show()};app.style.opacity=0;
+const iv=setInterval(()=>{fl.forEach(f=>f.classList.remove('on'));if(fl[i])fl[i].classList.add('on');i++;if(i>fl.length){clearInterval(iv);fl.forEach(f=>f.classList.remove('on'))}},80);
+T.push(setTimeout(()=>{el.classList.add('hit');mk.classList.add('slam')},1050));
+T.push(setTimeout(()=>{el.classList.add('out');show()},1750));
+T.push(setTimeout(finish,2300));
+el.onclick=finish;el.finish=finish;introEl=el}
+const tilt=(e,b)=>{const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;b.style.setProperty('--ry',(x*24)+'deg');b.style.setProperty('--rx',(-y*20)+'deg')};
+const untilt=()=>app.querySelectorAll('.big').forEach(b=>{b.style.setProperty('--rx','0deg');b.style.setProperty('--ry','0deg')});
+app.addEventListener('pointermove',e=>{const b=e.target.closest('.big');if(b)tilt(e,b)});
+app.addEventListener('pointerdown',e=>{const b=e.target.closest('.big');if(b)tilt(e,b)});
+['pointerup','pointerleave','pointercancel'].forEach(v=>app.addEventListener(v,untilt,true));
+
 async function save(){const a=[...seen];try{localStorage.setItem('mcu',JSON.stringify(a))}catch(e){}idb('set',a);if(ref){try{await ref.set({seen:a})}catch(e){note='Sauvegarde en ligne impossible, réessaie.';draw()}}}
 let queue=Promise.resolve();const early=new Map();
 app.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
 if('copy'in d){const t=document.querySelector('details.bk textarea');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}b.textContent='Copié ✓'}
 else if('imp'in d){const r=dec(document.getElementById('inp').value);if(!r||!r.length){b.textContent='Code invalide';return}r.forEach(t=>seen.add(t));queue=queue.then(save);view=null;note='Progression restaurée';draw()}
-else if('go'in d){view=d.go||null;draw();scrollTo(0,0)}
+else if('go'in d){view=d.go||null;scrollTo(0,0);draw();app.classList.remove('enter');if(view&&!matchMedia('(prefers-reduced-motion:reduce)').matches)intro(view);else enter()}
 else if(d.jump)document.getElementById('c'+d.jump).scrollIntoView({behavior:'smooth',block:'center'});
-else if(d.see){const t=D[d.see][0];seen.has(t)?seen.delete(t):seen.add(t);if(!ref)early.set(t,seen.has(t));queue=queue.then(save);const y=scrollY;draw();scrollTo(0,y)}};
+else if(d.see){const t=D[d.see][0];const was=seen.has(t);was?seen.delete(t):seen.add(t);if(!ref)early.set(t,seen.has(t));queue=queue.then(save);const after=()=>{const y=scrollY;app.classList.remove('enter');draw();scrollTo(0,y);for(const q of ['#c'+d.see,'.dots [data-jump="'+d.see+'"]']){const el=document.querySelector(q);if(el)el.classList.add(was?'unpop':'pop')}};if(was&&!matchMedia('(prefers-reduced-motion:reduce)').matches){b.disabled=true;b.classList.add('undo');setTimeout(()=>{b.textContent='✕';b.classList.add('x')},260);setTimeout(after,820)}else after()}};
 draw();
 idb('get').then(a=>{if(a&&a.length&&!seen.size){seen=new Set(a);try{localStorage.setItem('mcu',JSON.stringify(a))}catch(e){}draw()}});
 (async()=>{for(let n=0;n<240&&!window.claude;n++)await new Promise(r=>setTimeout(r,500));if(!window.claude)return;try{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const r=db.doc('data/users/'+await user.id()+'/progress/main');const s=await r.get();if(s.exists)seen=new Set([...s.data().seen]);early.forEach((v,t)=>v?seen.add(t):seen.delete(t));ref=r;if(early.size||(!s.exists&&seen.size))await save();note='☁ Sauvegarde en ligne active';draw()}catch(e){note='Progression en ligne indisponible.';draw()}})();
